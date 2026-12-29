@@ -1,0 +1,14 @@
+{
+  "name": "movie-recommender",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "A movie recommender chatbot built with AI Connect, using the visitor's own AI account.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}

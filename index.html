@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Movie Recommender — AI Connect</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" defer></script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="hero">
+      <h1>Find your next <span>favorite movie</span></h1>
+      <p>Ask for a recommendation by mood, genre, decade or rating. The AI searches the catalog with its MCP tools and answers on your own AI account.</p>
+    </div>
+    <p class="frame-notice" hidden>
+      AI Wallet works on top level pages. Open this preview in its own tab, or sign in to OpenRouter from the chat.
+    </p>
+    <div class="section-label">In the catalog</div>
+    <div class="movies-grid" id="movies"></div>
+    <div class="section-label">Ask the AI</div>
+    <div class="chat-section">
+      <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Movie Recommender" credit
+        system="You are a movie recommender. Search the catalog before every recommendation. When a visitor asks for a movie, use the search_movies tool to find matches by genre, mood, decade, runtime or rating. Present results with the title, director, year, rating and a one-sentence reason it fits what they asked for. Answer in the visitor's language."
+        suggestions='["Something mind-bending like Inception", "A heartwarming movie under 2 hours", "Best rated thrillers", "A fun movie from the 2020s"]'
+        tool-labels='{"search_movies": "Searching the catalog", "get_movie": "Looking up movie details"}'></aiconnect-chat>
+    </div>
+    <script>
+      if (window.top !== window) document.querySelector('.frame-notice').hidden = false;
+
+      const movies = [
+        { title: 'Inception', director: 'Christopher Nolan', year: 2010, rating: 8.8 },
+        { title: 'Parasite', director: 'Bong Joon-ho', year: 2019, rating: 8.5 },
+        { title: 'Spirited Away', director: 'Hayao Miyazaki', year: 2001, rating: 8.6 },
+        { title: 'The Grand Budapest Hotel', director: 'Wes Anderson', year: 2014, rating: 8.1 },
+        { title: 'Everything Everywhere All at Once', director: 'Daniel Kwan, Daniel Scheinert', year: 2022, rating: 7.8 },
+        { title: 'Interstellar', director: 'Christopher Nolan', year: 2014, rating: 8.7 },
+      ];
+      const grid = document.getElementById('movies');
+      for (const m of movies) {
+        const card = document.createElement('div');
+        card.className = 'movie-card';
+        card.innerHTML = `<div class="title">${m.title}</div><div class="meta">${m.director} · ${m.year}</div><div class="rating">${m.rating} / 10</div>`;
+        grid.appendChild(card);
+      }
+    </script>
+  </body>
+</html>
